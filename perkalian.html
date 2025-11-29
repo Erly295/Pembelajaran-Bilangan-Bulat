@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perkalian Bilangan Bulat ⭐✨</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #e8d5f2 0%,
+          #d4e4f7 50%,
+          #e0c3fc 100%
+        );
+        background-attachment: fixed;
+        font-family: "Quicksand", sans-serif;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Cute floating elements background */
+      body::before {
+        content: "⭐ 💜 ✨ 🌸 💙 🦄 🌈 ☁️";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        font-size: 2rem;
+        opacity: 0.1;
+        pointer-events: none;
+        word-spacing: 3rem;
+        line-height: 5rem;
+        animation: float 20s infinite linear;
+        z-index: 0;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .navbar {
+        background: linear-gradient(
+          135deg,
+          #b794f4 0%,
+          #9f7aea 50%,
+          #805ad5 100%
+        );
+        box-shadow: 0 8px 32px rgba(149, 117, 205, 0.4);
+        padding: 1.2rem 2rem;
+        border-radius: 0 0 30px 30px;
+        backdrop-filter: blur(10px);
+      }
+
+      .navbar-brand {
+        color: #ffffff !important;
+        font-weight: 700;
+        font-size: 1.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .navbar-brand::before {
+        content: "✨ ";
+      }
+
+      .navbar-brand::after {
+        content: " ✨";
+      }
+
+      .navbar-brand:hover {
+        transform: scale(1.05) rotate(-2deg);
+        text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      .nav-link {
+        color: #ffffff !important;
+        font-weight: 600;
+        margin: 0 0.5rem;
+        padding: 0.6rem 1.2rem !important;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-link:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+      }
+
+      .nav-link.active {
+        background: rgba(255, 255, 255, 0.4);
+        box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .content {
+        animation: slideInUp 0.6s ease-out;
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1 {
+        color: #805ad5;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(128, 90, 213, 0.2);
+        margin-bottom: 2rem !important;
+        position: relative;
+        display: inline-block;
+      }
+
+      h1::before {
+        content: "⭐";
+        margin-right: 10px;
+      }
+
+      h1::after {
+        content: "⭐";
+        margin-left: 10px;
+      }
+
+      .input-group {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .form-control {
+        border: 3px solid #d4b5f0;
+        border-radius: 20px !important;
+        padding: 0.8rem 1.2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #805ad5;
+        background: rgba(255, 255, 255, 0.9);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(128, 90, 213, 0.1);
+      }
+
+      .form-control:focus {
+        border-color: #9f7aea;
+        box-shadow: 0 0 0 0.5rem rgba(159, 122, 234, 0.2),
+          0 8px 20px rgba(128, 90, 213, 0.2);
+        transform: scale(1.05);
+      }
+
+      .form-control::placeholder {
+        color: #c4b5d4;
+      }
+
+      .operator-box {
+        width: 4rem;
+        font-size: 2rem;
+        text-align: center;
+        background: linear-gradient(135deg, #faf5ff 0%, #e9d8fd 100%);
+        font-weight: bold;
+        border: 3px solid #d4b5f0;
+        border-radius: 20px;
+        color: #805ad5;
+        box-shadow: 0 4px 12px rgba(128, 90, 213, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+
+      .operator-box:hover {
+        transform: rotate(10deg) scale(1.1);
+      }
+
+      .btn-info {
+        background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%);
+        border: none;
+        box-shadow: 0 4px 15px rgba(128, 90, 213, 0.4);
+        transition: all 0.3s ease;
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+
+      .btn-info:hover {
+        transform: scale(1.15) rotate(10deg);
+        box-shadow: 0 6px 20px rgba(128, 90, 213, 0.6);
+        background: linear-gradient(135deg, #b794f4 0%, #9f7aea 100%);
+      }
+
+      .canvas-card {
+        border: 4px solid #d4b5f0;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+        box-shadow: 0 8px 32px rgba(128, 90, 213, 0.2);
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .canvas-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px rgba(128, 90, 213, 0.3);
+      }
+
+      /* Kelinci DOM styles (matching pembagian.html behavior) */
+      .kelinci {
+        position: absolute;
+        top: -20px;
+        transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 10;
+        filter: drop-shadow(0 4px 6px rgba(128, 90, 213, 0.3));
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+
+      .kelinci-icon { font-size: 3.0em; }
+      .kelinci-arrow {
+        position: absolute;
+        top: -35px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 1.8em;
+        font-weight: bold;
+        color: #805AD5;
+        text-shadow: 0 2px 4px rgba(128, 90, 213, 0.3);
+      }
+
+      @keyframes jump { 0%,100%{ transform: translateX(-50%) translateY(0) scale(1);}25%{transform: translateX(-50%) translateY(-15px) scale(1.05);}50%{transform: translateX(-50%) translateY(-35px) scale(1.1);}75%{transform: translateX(-50%) translateY(-15px) scale(1.05);} }
+      .jumping { animation: jump 0.5s ease-in-out; }
+
+      .card-body {
+        padding: 2rem !important;
+        background: linear-gradient(
+          135deg,
+          #ffffff 0%,
+          #faf5ff 50%,
+          #e9d8fd 100%
+        );
+      }
+
+      #garis {
+        border-radius: 20px;
+      }
+
+      .alert-success {
+        background: linear-gradient(135deg, #e9d8fd 0%, #d4e4f7 100%);
+        border: 3px solid #c4b5d4;
+        border-radius: 25px;
+        color: #805ad5;
+        font-weight: 700;
+        font-size: 1.3rem;
+        box-shadow: 0 8px 25px rgba(128, 90, 213, 0.2);
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .result-alert.updated {
+        animation: bounce 0.6s ease;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      .modal-content {
+        border-radius: 30px;
+        border: 4px solid #d4b5f0;
+        background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+        box-shadow: 0 10px 40px rgba(128, 90, 213, 0.3);
+      }
+
+      .modal-header {
+        background: linear-gradient(135deg, #b794f4 0%, #9f7aea 100%);
+        color: white;
+        border-radius: 26px 26px 0 0;
+        border-bottom: none;
+        padding: 1.5rem;
+      }
+
+      .modal-title {
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+
+      .modal-title::before {
+        content: "💡 ";
+      }
+
+      .modal-body {
+        padding: 2rem;
+        color: #805ad5;
+        font-size: 1.05rem;
+        line-height: 1.8;
+      }
+
+      .modal-body b {
+        color: #6b46c1;
+        font-size: 1.15rem;
+      }
+
+      .btn-close {
+        background: white;
+        border-radius: 50%;
+        opacity: 1;
+        transition: all 0.3s ease;
+      }
+
+      .btn-close:hover {
+        transform: rotate(90deg) scale(1.2);
+      }
+
+      @media (max-width: 768px) {
+        .navbar-brand {
+          font-size: 1.2rem;
+        }
+
+        h1 {
+          font-size: 1.8rem;
+        }
+
+        .form-control {
+          width: 100% !important;
+        }
+
+        .operator-box {
+          width: 100%;
+          height: 3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Pembelajaran Bilangan Bulat</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          style="background: white; border-radius: 15px"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html" data-transition="fade"
+                >➕ Penjumlahan</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pengurangan.html" data-transition="fade"
+                >➖ Pengurangan</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                href="perkalian.html"
+                data-transition="fade"
+                >✖️ Perkalian</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pembagian.html">➗ Pembagian</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Interaktif1.html"
+                >🧩 Interaktif Penjumlahan dan Pengurangan</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Interaktif2.html"
+                >🕹️ Interaktif Perkalian</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Interaktif4.html"
+                >🧩 Interaktif Pembagian</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="game.html" data-transition="fade"
+                >🎮 Permainan</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-5 content">
+      <div class="text-center">
+        <h1>Perkalian Bilangan Bulat</h1>
+      </div>
+
+      <div class="input-group justify-content-center mb-4">
+        <input
+          type="number"
+          id="factorA"
+          placeholder="Angka Pertama"
+          class="form-control w-auto me-2"
+          oninput="startAnimation()"
+          style="max-width: 200px"
+        />
+        <div class="operator-box">×</div>
+        <input
+          type="number"
+          id="factorB"
+          placeholder="Angka Kedua"
+          class="form-control w-auto me-2"
+          oninput="startAnimation()"
+          style="max-width: 200px"
+        />
+        <button
+          class="btn btn-info rounded-circle d-flex align-items-center justify-content-center"
+          onclick="showInstructions()"
+          title="Petunjuk"
+          style="width: 50px; height: 50px"
+        >
+          💡
+        </button>
+      </div>
+
+      <div class="card canvas-card mb-4">
+        <div class="card-body p-0">
+          <div style="position:relative; width:100%;">
+            <canvas id="garis" width="700" height="250"></canvas>
+            <div id="rabbitLayer" style="position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="hasil"
+        class="alert alert-success text-center result-alert"
+        role="alert"
+        style="display: none"
+      ></div>
+    </div>
+
+    <div id="instructionModal" class="modal fade" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Penjelasan</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              <b>Angka Pertama</b><br />
+              • Jika positif, maka arah akan ke kanan. <br />
+              • Jika negatif, maka arah akan ke kiri. <br /><br />
+
+              <b>Angka Kedua</b><br />
+              • Jika positif, maka arah akan tetap. <br />
+              • Jika negatif maka arah akan berbalik.<br /><br />
+
+              <b>Misalkan a adalah sebarang bilangan bulat, maka -(-a) = a </b><br />
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const canvas = document.getElementById("garis");
+      const ctx = canvas.getContext("2d");
+      const hasilDiv = document.getElementById("hasil");
+      let animationFrameId;
+      const padding = 60;
+
+      // Create tooltip element
+      const tooltip = document.createElement("div");
+      tooltip.className = "tooltip";
+      tooltip.style.cssText =
+        "position: absolute; background: linear-gradient(135deg, #9F7AEA, #805AD5); color: white; padding: 8px 15px; border-radius: 15px; font-size: 14px; font-weight: 600; pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 9999; box-shadow: 0 4px 12px rgba(128, 90, 213, 0.4);";
+      document.body.appendChild(tooltip);
+
+      // Color palette for steps
+      const colors = [
+        "#B794F4",
+        "#EF4444",
+        "#10B981",
+        "#F59E0B",
+        "#8B5CF6",
+        "#3B82F6",
+        "#EC4899",
+      ];
+
+      // Responsive canvas
+      function resizeCanvas() {
+        const container = canvas.parentElement;
+        canvas.width = container.offsetWidth - 40;
+        canvas.height = 250;
+        if (
+          document.getElementById("factorA").value ||
+          document.getElementById("factorB").value
+        ) {
+          startAnimation();
+        }
+        updateRabbitLayer();
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function drawNumberLine(a, b, result) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const canvasWidth = canvas.width - 2 * padding;
+        let ticks = [];
+
+        if (a === 0 || b === 0) {
+          // Default range if no multiplication
+          for (let i = -5; i <= 5; i++) {
+            ticks.push(i);
+          }
+        } else {
+          ticks.push(0);
+          const stepSize = Math.abs(b);
+          const numSteps = Math.abs(a);
+          const direction = Math.sign(a * b);
+
+          // Add intermediate steps
+          for (let i = 1; i <= numSteps; i++) {
+            ticks.push(i * stepSize * direction);
+          }
+
+          // Add extra tick for better view
+          ticks.push((numSteps + 1) * stepSize * direction);
+        }
+
+        const uniqueTicks = [...new Set(ticks)].sort((a, b) => a - b);
+        const range = uniqueTicks[uniqueTicks.length - 1] - uniqueTicks[0] || 1;
+        const xScale = canvasWidth / range;
+
+        const tickPositions = new Map();
+        uniqueTicks.forEach((tick) => {
+          const x = padding + (tick - uniqueTicks[0]) * xScale;
+          tickPositions.set(tick, x);
+        });
+
+        // Draw main gradient line
+        const gradient = ctx.createLinearGradient(
+          padding,
+          100,
+          canvas.width - padding,
+          100
+        );
+        gradient.addColorStop(0, "#B794F4");
+        gradient.addColorStop(0.5, "#9F7AEA");
+        gradient.addColorStop(1, "#B794F4");
+
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        ctx.shadowColor = "rgba(159, 122, 234, 0.3)";
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.moveTo(padding, 100);
+        ctx.lineTo(canvas.width - padding, 100);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Draw ticks and numbers
+        ctx.font = "bold 14px Quicksand";
+        ctx.textAlign = "center";
+
+        uniqueTicks.forEach((tick) => {
+          const x = tickPositions.get(tick);
+          if (x >= padding - 10 && x <= canvas.width - padding + 10) {
+            if (tick === 0) {
+              ctx.strokeStyle = "#9F7AEA";
+              ctx.lineWidth = 4;
+              ctx.beginPath();
+              ctx.moveTo(x, 85);
+              ctx.lineTo(x, 115);
+              ctx.stroke();
+              ctx.fillStyle = "#6B46C1";
+              ctx.font = "bold 18px Quicksand";
+              ctx.fillText("0", x, 135);
+              ctx.font = "bold 14px Quicksand";
+            } else if (tick === result) {
+              ctx.strokeStyle = "#B794F4";
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.moveTo(x, 88);
+              ctx.lineTo(x, 112);
+              ctx.stroke();
+              ctx.fillStyle = "#805AD5";
+              ctx.font = "bold 16px Quicksand";
+              ctx.fillText(tick, x, 135);
+              ctx.font = "bold 14px Quicksand";
+            } else {
+              ctx.strokeStyle = "#D4B5F0";
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(x, 93);
+              ctx.lineTo(x, 107);
+              ctx.stroke();
+              ctx.fillStyle = "#9F7AEA";
+              ctx.fillText(tick, x, 135);
+            }
+          }
+        });
+
+        // Draw arrow heads at ends (removed for perkalian — using rabbits and arcs instead)
+
+        return { tickPositions, uniqueTicks };
+      }
+    
+
+      // Draw rabbit emoji at (x,y). Uses canvas text for emoji rendering to match pembagian visualization.
+      function drawRabbit(x, y, options = {}) {
+        const size = options.size || 24;
+        const facingRight = options.facingRight !== undefined ? options.facingRight : true;
+        const color = options.color || '#9F7AEA';
+
+        ctx.save();
+        ctx.font = `bold ${size}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(159,122,234,0.5)';
+        ctx.shadowBlur = 8;
+        ctx.fillText('🐇', x, y);
+
+        ctx.font = 'bold 16px Quicksand';
+        ctx.fillStyle = color;
+        const marker = facingRight ? '»' : '«';
+        ctx.fillText(marker, x + (facingRight ? size * 0.5 : -size * 0.5), y - size * 0.18);
+        ctx.restore();
+      }
+
+      function drawResultMarker(x, y, value) {
+        ctx.shadowColor = "rgba(107, 70, 193, 0.5)";
+        ctx.shadowBlur = 15;
+        ctx.beginPath();
+        ctx.arc(x, y, 10, 0, 2 * Math.PI);
+        ctx.fillStyle = "#6B46C1";
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Inner highlight
+        ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
+        ctx.beginPath();
+        ctx.arc(x - 3, y - 3, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function getInterpolatedX(
+        value,
+        tickPositions,
+        uniqueTicks,
+        padding,
+        canvasWidth
+      ) {
+        const sortedTicks = [...uniqueTicks].sort((a, b) => a - b);
+        const index = sortedTicks.findIndex((tick) => tick >= value);
+        if (index === -1)
+          return (
+            tickPositions.get(sortedTicks[sortedTicks.length - 1]) ||
+            canvas.width - padding
+          );
+        const prevTick = sortedTicks[index - 1] || sortedTicks[0];
+        const nextTick =
+          sortedTicks[index] || sortedTicks[sortedTicks.length - 1];
+        const prevX = tickPositions.get(prevTick) || padding;
+        const nextX = tickPositions.get(nextTick) || canvas.width - padding;
+        const ratio = (value - prevTick) / (nextTick - prevTick) || 1;
+        return prevX + (nextX - prevX) * ratio;
+      }
+
+      let resultX,
+        resultY,
+        resultValue,
+        endpointMarkers = [];
+
+      // DOM rabbit helper (perubahan agar kelinci DOM dapat loncat seperti pembagian.html)
+      function clearRabbits() {
+        const layer = document.getElementById('rabbitLayer');
+        if (layer) layer.innerHTML = '';
+      }
+
+      function updateRabbitLayer() {
+        const layer = document.getElementById('rabbitLayer');
+        if (!layer) return;
+        // parent is the relative wrapper we created; align layer to canvas pixels
+        const canvasRect = canvas.getBoundingClientRect();
+        const parentRect = canvas.parentElement.getBoundingClientRect();
+        const offsetLeft = canvas.offsetLeft; // left within parent
+        layer.style.left = offsetLeft + 'px';
+        layer.style.top = canvas.offsetTop + 'px';
+        layer.style.width = canvas.width + 'px';
+        layer.style.height = canvas.height + 'px';
+      }
+
+      function createDOMRabbit(type, x, y, facingRight) {
+        const layer = document.getElementById('rabbitLayer');
+        if (!layer) return null;
+        const el = document.createElement('div');
+        el.className = 'kelinci ' + (type || 'kelinci-kecil');
+        el.style.left = x + 'px';
+        el.style.top = (y - 20) + 'px';
+        // Kelinci
+        el.innerHTML = `<div class="kelinci-icon">${type==='kelinci-besar'? '🐇':'🐰'}</div>`;
+        // Tambahkan panah arah hadap di atas kelinci
+        const arrow = document.createElement('div');
+        arrow.className = 'kelinci-arrow';
+        arrow.innerText = facingRight ? '»' : '«';
+        el.appendChild(arrow);
+        layer.appendChild(el);
+        return el;
+      }
+
+      // Create a curved SVG arrow between two pixel X positions
+      function createCurvedArrowPx(x1, x2, color) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.classList.add('curved-arrow');
+        const startX = Math.min(x1, x2);
+        const endX = Math.max(x1, x2);
+        const width = Math.max(40, endX - startX);
+        const height = 80;
+        svg.style.position = 'absolute';
+        svg.style.left = `${startX - 10}px`;
+        // raise SVG so it sits clearly above the main number line
+        const centerY = canvas.height / 2;
+        svg.style.top = `${centerY - height - 18}px`;
+        svg.style.width = `${width + 20}px`;
+        svg.style.height = `${height}px`;
+
+        const path = document.createElementNS(svgNS, 'path');
+        const controlY = -40;
+        const pathD = `M 5 ${height} Q ${width/2} ${controlY}, ${width-5} ${height}`;
+        path.setAttribute('d', pathD);
+        path.setAttribute('class', 'arrow-path');
+        path.style.stroke = color;
+        path.style.fill = 'none';
+        path.style.strokeWidth = '3';
+        path.style.strokeDasharray = '8,6';
+
+        svg.appendChild(path);
+        document.getElementById('rabbitLayer').appendChild(svg);
+        return svg;
+      }
+
+      // Create a small jump counter at pixel X position
+      function createJumpCounterPx(x, number, color) {
+        const container = document.createElement('div');
+        container.style.position = 'absolute';
+        container.style.left = `${x}px`;
+        container.style.top = `${(canvas.height/2) - 140}px`;
+        container.style.transform = 'translateX(-50%)';
+        container.style.background = color;
+        container.style.borderRadius = '20px';
+        container.style.padding = '6px 10px';
+        container.style.color = 'white';
+        container.style.fontWeight = '700';
+        container.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+        container.textContent = number;
+        document.getElementById('rabbitLayer').appendChild(container);
+        return container;
+      }
+
+      canvas.addEventListener("mousemove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
+
+        let hoveredValue = null;
+        for (let marker of endpointMarkers) {
+          if (Math.hypot(mouseX - marker.x, mouseY - marker.y) < 15) {
+            hoveredValue = marker.value;
+            break;
+          }
+        }
+
+        if (hoveredValue !== null) {
+          tooltip.style.left = `${e.clientX + 10}px`;
+          tooltip.style.top = `${e.clientY - 10}px`;
+          tooltip.textContent = `${hoveredValue} ✨`;
+          tooltip.style.opacity = "1";
+        } else if (
+          resultX &&
+          Math.hypot(mouseX - resultX, mouseY - resultY) < 15
+        ) {
+          tooltip.style.left = `${e.clientX + 10}px`;
+          tooltip.style.top = `${e.clientY - 10}px`;
+          tooltip.textContent = `Hasil: ${resultValue} ✨`;
+          tooltip.style.opacity = "1";
+        } else {
+          tooltip.style.opacity = "0";
+        }
+      });
+
+      canvas.addEventListener("mouseleave", () => {
+        tooltip.style.opacity = "0";
+      });
+
+      function startAnimation() {
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+
+        const a = parseInt(document.getElementById("factorA").value) || 0;
+        const b = parseInt(document.getElementById("factorB").value) || 0;
+        const result = a * b;
+        const numSteps = Math.abs(a);
+        const stepSize = Math.abs(b) * Math.sign(a * b);
+
+        resultValue = result;
+        endpointMarkers = [];
+
+        const { tickPositions, uniqueTicks } = drawNumberLine(a, b, result);
+
+        const startX = tickPositions.get(0) || padding;
+        let targetEndX =
+          tickPositions.get(result) ||
+          getInterpolatedX(
+            result,
+            tickPositions,
+            uniqueTicks,
+            padding,
+            canvas.width
+          );
+
+        // Draw initial marker at 0
+        drawResultMarker(startX, 100, 0);
+        endpointMarkers.push({ x: startX, y: 100, value: 0 });
+
+        let currentStep = 0;
+        let cumulativeValue = 0;
+        const animationDuration = 1000;
+        let startTime;
+
+        function animate(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const progress = (timestamp - startTime) / animationDuration;
+
+          drawNumberLine(a, b, result);
+
+          // Draw initial marker
+          drawResultMarker(startX, 100, 0);
+
+          if (currentStep < numSteps) {
+            const stepProgress = progress * numSteps;
+            const nextStep = Math.floor(stepProgress);
+
+            if (nextStep > currentStep) {
+              currentStep = nextStep;
+              startTime = timestamp;
+              cumulativeValue += stepSize;
+            }
+
+            // Draw markers for completed steps only (no straight segment lines)
+            for (let i = 0; i <= currentStep && i < numSteps; i++) {
+              const segmentStart = i * stepSize;
+              const segmentEnd = (i + 1) * stepSize;
+              const startPosX =
+                tickPositions.get(segmentStart) ||
+                getInterpolatedX(
+                  segmentStart,
+                  tickPositions,
+                  uniqueTicks,
+                  padding,
+                  canvas.width
+                );
+              const endPosX =
+                tickPositions.get(segmentEnd) ||
+                getInterpolatedX(
+                  segmentEnd,
+                  tickPositions,
+                  uniqueTicks,
+                  padding,
+                  canvas.width
+                );
+
+              // Only draw end markers for each completed step. Curved arrows are handled
+              // by the DOM `rabbitLayer` (createCurvedArrowPx). This keeps the canvas
+              // free of straight dashed lines so only curved lines appear.
+              drawResultMarker(endPosX, 100, segmentEnd);
+              if (i === currentStep) {
+                endpointMarkers = [{ x: endPosX, y: 100, value: segmentEnd }];
+              }
+            }
+
+            if (progress >= 1 && currentStep >= numSteps - 1) {
+              currentStep = numSteps;
+              startTime = timestamp;
+            }
+          } else {
+            // Animation complete - draw all steps
+            endpointMarkers = [];
+
+            for (let i = 0; i < numSteps; i++) {
+              const segmentStart = i * stepSize;
+              const segmentEnd = (i + 1) * stepSize;
+              const startPosX =
+                tickPositions.get(segmentStart) ||
+                getInterpolatedX(
+                  segmentStart,
+                  tickPositions,
+                  uniqueTicks,
+                  padding,
+                  canvas.width
+                );
+              const endPosX =
+                tickPositions.get(segmentEnd) ||
+                getInterpolatedX(
+                  segmentEnd,
+                  tickPositions,
+                  uniqueTicks,
+                  padding,
+                  canvas.width
+                );
+
+              // Only draw end markers for each step. Curved arrows are created
+              // by the DOM layer so the canvas will not render straight segment lines.
+              drawResultMarker(endPosX, 100, segmentEnd);
+              endpointMarkers.push({ x: endPosX, y: 100, value: segmentEnd });
+            }
+
+            // Show result
+            hasilDiv.style.display = "block";
+            hasilDiv.textContent = `${a} × ${b} = ${result}`;
+            hasilDiv.classList.add("updated");
+            setTimeout(() => hasilDiv.classList.remove("updated"), 600);
+
+            const finalProgress = (timestamp - startTime) / animationDuration;
+            if (finalProgress >= 1) {
+              resultX = targetEndX;
+              resultY = 100;
+              drawResultMarker(targetEndX, 100, result);
+              return;
+            }
+          }
+
+          animationFrameId = requestAnimationFrame(animate);
+        }
+
+        // Before running animation, clear any DOM rabbits and create a small jumper animation that mimics pembagian
+        clearRabbits();
+        updateRabbitLayer();
+
+        if (a !== 0 && b !== 0) {
+          // start canvas animation
+          animationFrameId = requestAnimationFrame(animate);
+
+          // run DOM rabbit hops in parallel to the canvas steps
+          (async function runRabbitHops() {
+            const numSteps = Math.abs(a);
+            const stepSize = Math.abs(b) * Math.sign(a * b);
+            const direction = stepSize > 0 ? 1 : -1;
+            const centerOffset = padding + ((0 - (uniqueTicks ? uniqueTicks[0] : 0)) * (canvas.width - 2*padding) / (uniqueTicks ? (uniqueTicks[uniqueTicks.length-1]-uniqueTicks[0] || 1) : 1));
+
+            // compute centerX same as drawNumberLine mapping
+            const centerX = (canvas.width) / 2;
+
+            // small jumper
+            const startX = tickPositions.get(0) || padding;
+            const kelinciKecil = createDOMRabbit('kelinci-kecil', startX, 100, stepSize > 0);
+            await new Promise(r => setTimeout(r, 400));
+
+            let cumulative = 0;
+            for (let i = 0; i < numSteps; i++) {
+              const nextValue = cumulative + stepSize;
+              const nextX = tickPositions.get(nextValue) || getInterpolatedX(nextValue, tickPositions, uniqueTicks, padding, canvas.width);
+              const prevX = tickPositions.get(cumulative) || getInterpolatedX(cumulative, tickPositions, uniqueTicks, padding, canvas.width);
+              // draw curved arrow and counter for this hop
+              const color = colors[i % colors.length] || '#B794F4';
+              createCurvedArrowPx(prevX, nextX, color);
+              createJumpCounterPx(nextX, i+1, color);
+
+              kelinciKecil.classList.add('jumping');
+              await new Promise(r => setTimeout(r, 300));
+              if (kelinciKecil) kelinciKecil.style.left = nextX + 'px';
+              await new Promise(r => setTimeout(r, 300));
+              kelinciKecil.classList.remove('jumping');
+              cumulative = nextValue;
+            }
+
+            // after hops, keep final state (no big rabbit)
+          })();
+        } else {
+          // No animation for zero
+          hasilDiv.style.display = "block";
+          hasilDiv.textContent = `${a} × ${b} = ${result}`;
+        }
+      }
+
+      function showInstructions() {
+        const modal = new bootstrap.Modal(
+          document.getElementById("instructionModal")
+        );
+        modal.show();
+      }
+    </script>
+  </body>
+</html>

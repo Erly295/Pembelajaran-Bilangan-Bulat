@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Bilangan Bulat ✨</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap");
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #E8D5F2 0%, #D4E4F7 50%, #E0C3FC 100%);
+            background-attachment: fixed;
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '✨ 💜 🌸 ⭐ 💙 🦄 🌈 ☁️';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-size: 2rem;
+            opacity: 0.1;
+            pointer-events: none;
+            word-spacing: 3rem;
+            line-height: 5rem;
+            animation: float 20s infinite linear;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #B794F4 0%, #9F7AEA 50%, #805AD5 100%);
+            box-shadow: 0 8px 32px rgba(149, 117, 205, 0.4);
+            padding: 1.2rem 2rem;
+            border-radius: 0 0 30px 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand::before {
+            content: '✨ ';
+        }
+
+        .navbar-brand::after {
+            content: ' ✨';
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05) rotate(-2deg);
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            color: #ffffff !important;
+            font-weight: 600;
+            margin: 0 0.5rem;
+            padding: 0.6rem 1.2rem !important;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #805AD5;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(128, 90, 213, 0.2);
+            margin-bottom: 2rem !important;
+        }
+
+        h1::before {
+            content: '🌟';
+            margin-right: 10px;
+        }
+
+        h1::after {
+            content: '🌟';
+            margin-left: 10px;
+        }
+
+        .info-button {
+            background: linear-gradient(135deg, #9F7AEA 0%, #805AD5 100%);
+            border: none;
+            box-shadow: 0 4px 15px rgba(128, 90, 213, 0.4);
+            transition: all 0.3s ease;
+            font-weight: 700;
+            font-size: 1.2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+        }
+
+        .info-button:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 6px 20px rgba(128, 90, 213, 0.6);
+            background: linear-gradient(135deg, #B794F4 0%, #9F7AEA 100%);
+        }
+
+        .input-section {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FAF5FF 100%);
+            padding: 25px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+            border: 4px solid #D4B5F0;
+            box-shadow: 0 8px 25px rgba(128, 90, 213, 0.2);
+        }
+
+        .input-group {
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .form-control {
+            border: 3px solid #D4B5F0;
+            border-radius: 20px !important;
+            padding: 0.8rem 1.2rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #805AD5;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(128, 90, 213, 0.1);
+            text-align: center;
+            max-width: 150px;
+        }
+
+        .form-control:focus {
+            border-color: #9F7AEA;
+            box-shadow: 0 0 0 0.5rem rgba(159, 122, 234, 0.2), 0 8px 20px rgba(128, 90, 213, 0.2);
+            transform: scale(1.05);
+        }
+
+        .operator-box {
+            width: 4rem;
+            font-size: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #FAF5FF 0%, #E9D8FD 100%);
+            font-weight: bold;
+            border: 3px solid #D4B5F0;
+            border-radius: 20px;
+            color: #805AD5;
+            box-shadow: 0 4px 12px rgba(128, 90, 213, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .operator-box:hover {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #B794F4 0%, #9F7AEA 100%);
+            border: 3px solid #9F7AEA;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(128, 90, 213, 0.3);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(128, 90, 213, 0.5);
+            background: linear-gradient(135deg, #9F7AEA 0%, #805AD5 100%);
+        }
+
+        .number-line-wrapper {
+            position: relative;
+            height: 450px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FAF5FF 50%, #E9D8FD 100%);
+            border-radius: 25px;
+            margin: 30px 0;
+            border: 4px solid #D4B5F0;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(128, 90, 213, 0.2);
+        }
+
+        .number-line-viewport {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .number-line-viewport::-webkit-scrollbar {
+            height: 12px;
+        }
+
+        .number-line-viewport::-webkit-scrollbar-track {
+            background: #E9D8FD;
+            border-radius: 10px;
+        }
+
+        .number-line-viewport::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #B794F4 0%, #9F7AEA 100%);
+            border-radius: 10px;
+        }
+
+        .number-line-container {
+            position: relative;
+            height: 100%;
+            width: 100000px;
+            min-width: 100000px;
+        }
+
+        .number-line {
+            position: absolute;
+            top: 60%;
+            left: 50000px;
+            transform: translateY(-50%);
+            transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .main-line {
+            position: absolute;
+            height: 4px;
+            width: 90000px;
+            background: linear-gradient(90deg, #B794F4, #9F7AEA, #B794F4);
+            top: 0;
+            left: -45000px;
+            box-shadow: 0 2px 8px rgba(159, 122, 234, 0.3);
+        }
+
+        .point {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #9F7AEA;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 2px 6px rgba(128, 90, 213, 0.3);
+            top: 0;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+        }
+
+        .point.zero {
+            width: 28px;
+            height: 28px;
+            background: #805AD5;
+            border: 5px solid white;
+            box-shadow: 0 0 15px rgba(128, 90, 213, 0.6);
+            z-index: 6;
+        }
+
+        .point.dividend {
+            width: 24px;
+            height: 24px;
+            background: #B794F4;
+            border: 5px solid white;
+            box-shadow: 0 0 12px rgba(183, 148, 244, 0.6);
+        }
+
+        .point-label {
+            position: absolute;
+            top: 30px;
+            transform: translateX(-50%);
+            font-weight: 700;
+            color: #805AD5;
+            font-size: 1.2em;
+            background: white;
+            padding: 4px 10px;
+            border-radius: 10px;
+            border: 3px solid #D4B5F0;
+            z-index: 5;
+        }
+
+        .point-label.zero-label {
+            border: 3px solid #805AD5;
+            color: #805AD5;
+            font-size: 1.4em;
+        }
+
+        .point-label.dividend-label {
+            border: 3px solid #B794F4;
+            color: #6B46C1;
+            font-size: 1.3em;
+        }
+
+        .curved-arrow {
+            position: absolute;
+            top: -80px;
+            height: 80px;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .arrow-path {
+            fill: none;
+            stroke-width: 3;
+            stroke-dasharray: 8, 6;
+            filter: drop-shadow(0 2px 4px rgba(128, 90, 213, 0.2));
+        }
+
+        .arrow-head {
+            fill: currentColor;
+        }
+
+        .jump-counter {
+            position: absolute;
+            top: -100px;
+            transform: translateX(-50%);
+            background: white;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 4px 8px rgba(128, 90, 213, 0.3);
+            z-index: 8;
+            border: 3px solid white;
+        }
+
+        .divisor-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 4px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            background: white;
+        }
+
+        .dividend-indicator {
+            position: absolute;
+            top: -150px;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 3px solid #B794F4;
+            box-shadow: 0 4px 10px rgba(128, 90, 213, 0.2);
+            z-index: 7;
+        }
+
+        .kelinci {
+            position: absolute;
+            top: -20px;
+            transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+            filter: drop-shadow(0 4px 6px rgba(128, 90, 213, 0.3));
+            transform: translateX(-50%);
+        }
+
+        .kelinci-icon {
+            font-size: 3.5em;
+        }
+
+        .kelinci-arrow {
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #805AD5;
+            text-shadow: 0 2px 4px rgba(128, 90, 213, 0.3);
+        }
+
+        .result-section {
+            background: linear-gradient(135deg, #E9D8FD 0%, #D4E4F7 100%);
+            border: 3px solid #C4B5D4;
+            border-radius: 25px;
+            color: #805AD5;
+            font-weight: 700;
+            font-size: 1.3rem;
+            box-shadow: 0 8px 25px rgba(128, 90, 213, 0.2);
+            padding: 1.5rem;
+            text-align: center;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            border-radius: 30px;
+            border: 4px solid #D4B5F0;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FAF5FF 100%);
+            box-shadow: 0 10px 40px rgba(128, 90, 213, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #B794F4 0%, #9F7AEA 100%);
+            color: white;
+            border-radius: 26px 26px 0 0;
+            border-bottom: none;
+            padding: 1.5rem;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .modal-title::before {
+            content: '💡 ';
+        }
+
+        .modal-body {
+            padding: 2rem;
+            color: #805AD5;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .modal-body b, .modal-body strong {
+            color: #6B46C1;
+            font-size: 1.15rem;
+        }
+
+        .modal-section {
+            background: linear-gradient(135deg, #FAF5FF 0%, #E9D8FD 100%);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 3px solid #D4B5F0;
+        }
+
+        .modal-section h3 {
+            color: #6B46C1;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .modal-section p {
+            color: #805AD5;
+            line-height: 1.8;
+            margin: 5px 0;
+        }
+
+        .modal-example {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border-left: 4px solid #9F7AEA;
+        }
+
+        .btn-close {
+            background: white;
+            border-radius: 50%;
+            opacity: 1;
+            transition: all 0.3s ease;
+        }
+
+        .btn-close:hover {
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        @keyframes jump {
+            0%, 100% { 
+                transform: translateX(-50%) translateY(0) scale(1); 
+            }
+            25% {
+                transform: translateX(-50%) translateY(-15px) scale(1.1);
+            }
+            50% { 
+                transform: translateX(-50%) translateY(-40px) scale(1.15); 
+            }
+            75% {
+                transform: translateX(-50%) translateY(-15px) scale(1.1);
+            }
+        }
+
+        .jumping {
+            animation: jump 0.6s ease-in-out;
+        }
+
+        .pulse {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.15); }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .form-control {
+                max-width: 100px;
+                font-size: 1rem;
+            }
+
+            .operator-box {
+                width: 3rem;
+                font-size: 1.5rem;
+            }
+
+            .btn-primary {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Pembelajaran Bilangan Bulat</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="background: white; border-radius: 15px">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">➕ Penjumlahan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pengurangan.html">➖ Pengurangan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="perkalian.html">✖️ Perkalian</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="pembagian.html">➗ Pembagian</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Interaktif1.html">🧩 Interaktif Penjumlahan dan Pengurangan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Interaktif2.html">🕹️ Interaktif Perkalian</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Interaktif4.html">🧩 Interaktif Pembagian</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="game.html">🎮 Permainan</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5 content">
+        <div class="text-center">
+            <h1>Pembagian Bilangan Bulat</h1>
+        </div>
+
+        <div class="input-section">
+            <div class="d-flex justify-content-center align-items-center input-group mb-3">
+                <input type="number" class="form-control" id="dividend" placeholder="Dibagi">
+                <div class="operator-box">÷</div>
+                <input type="number" class="form-control" id="divisor" placeholder="Pembagi">
+                <div class="operator-box">=</div>
+                <div class="operator-box">?</div>
+            </div>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <button class="btn btn-primary" onclick="calculate()">Hitung Pembagian! 🐇</button>
+                <button class="info-button" onclick="openModal()" title="Informasi Panduan">💡</button>
+            </div>
+        </div>
+
+        <div class="number-line-wrapper">
+            <div class="number-line-viewport" id="viewport">
+                <div class="number-line-container">
+                    <div class="number-line" id="numberLine">
+                        <div class="main-line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-section" id="result">
+            Masukkan angka dan klik tombol untuk melihat animasi! 🐇
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="infoModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Penjelasan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-section">
+                        <h3>🐇 Kelinci Besar (Dividend)</h3>
+                        <p>• Berada di posisi angka yang dibagi</p>
+                        <p>• <strong>Positif</strong> → Menghadap KANAN (»)</p>
+                        <p>• <strong>Negatif</strong> → Menghadap KIRI («)</p>
+                        <div class="modal-example">
+                            <strong>Contoh:</strong><br>
+                            • 20 ÷ 5: Kelinci Besar » di angka 20<br>
+                            • -20 ÷ 5: Kelinci Besar « di angka -20
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>🐰 Kelinci Kecil (Divisor)</h3>
+                        <p>• Melompat dengan kelipatan pembagi</p>
+                        <p>• <strong>Positif</strong> → Menghadap KANAN (»)</p>
+                        <p>• <strong>Negatif</strong> → Menghadap KIRI («)</p>
+                        <div class="modal-example">
+                            <strong>Contoh:</strong><br>
+                            • 20 ÷ 5: Kelinci Kecil » melompat 5, 10, 15, 20<br>
+                            • 20 ÷ -5: Kelinci Kecil « melompat 5, 10, 15, 20
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>📐 Aturan Hasil</h3>
+                        <p><strong>✅ Arah SAMA = Hasil POSITIF</strong></p>
+                        <p>Kedua kelinci menghadap arah yang sama</p>
+                        <div class="modal-example">
+                            • (+20) ÷ (+5) = +4 (kedua » kanan)<br>
+                            • (−20) ÷ (−5) = +4 (kedua « kiri)
+                        </div>
+                        
+                        <p style="margin-top: 15px;"><strong>➖ Arah BERBEDA = Hasil NEGATIF</strong></p>
+                        <p>Kedua kelinci menghadap arah berlawanan</p>
+                        <div class="modal-example">
+                            • (+20) ÷ (−5) = −4 (» kanan vs « kiri)<br>
+                            • (−20) ÷ (+5) = −4 (« kiri vs » kanan)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let kelinciBesar, kelinciKecil;
+        const SCALE = 80;
+        let arrows = [];
+        let counters = [];
+        
+        const arrowColors = ['#B794F4', '#9F7AEA', '#805AD5', '#D4B5F0', '#C4B5D4', '#9FA8DA', '#B39DDB', '#E1BEE7'];
+        
+        function initNumberLine(divisor, dividend) {
+            const numberLine = document.getElementById('numberLine');
+            
+            // Simpan referensi main-line sebelum clear
+            let mainLine = numberLine.querySelector('.main-line');
+            
+            // Clear semua konten
+            numberLine.innerHTML = '';
+            
+            // Buat ulang main-line jika tidak ada
+            if (!mainLine) {
+                mainLine = document.createElement('div');
+                mainLine.className = 'main-line';
+            }
+            numberLine.appendChild(mainLine);
+            
+            arrows = [];
+            counters = [];
+            
+            if (!divisor || divisor === 0) return;
+            
+            const absDivisor = Math.abs(divisor);
+            const absDividend = Math.abs(dividend);
+            
+            // Hitung range berdasarkan dividend dan divisor
+            const jumps = Math.ceil(absDividend / absDivisor);
+            const extraJumps = 10; // Tambahan titik di kiri dan kanan
+            
+            // Range simetris
+            const minValue = -(jumps + extraJumps) * absDivisor;
+            const maxValue = (jumps + extraJumps) * absDivisor;
+            
+            // Loop dengan kelipatan divisor
+            for (let i = minValue; i <= maxValue; i += absDivisor) {
+                const point = document.createElement('div');
+                point.className = i === 0 ? 'point zero' : (i === dividend ? 'point dividend' : 'point');
+                point.style.left = `${i * SCALE}px`;
+                numberLine.appendChild(point);
+                
+                const label = document.createElement('div');
+                label.className = i === 0 ? 'point-label zero-label' : (i === dividend ? 'point-label dividend-label' : 'point-label');
+                label.textContent = i;
+                label.style.left = `${i * SCALE}px`;
+                numberLine.appendChild(label);
+            }
+            
+            // Dividend indicator
+            const dividendIndicator = document.createElement('div');
+            dividendIndicator.className = 'dividend-indicator';
+            dividendIndicator.style.left = `${dividend * SCALE}px`;
+            dividendIndicator.innerHTML = `
+                <div class="divisor-circle" style="border-color: #B794F4; color: #B794F4;">${dividend}</div>
+                <span style="font-weight: bold; color: #6B46C1;">Kelinci Besar 🐇</span>
+            `;
+            numberLine.appendChild(dividendIndicator);
+            
+            if (dividend !== 0) {
+                createCurvedArrow(0, dividend, '#B794F4', 'Kelinci');
+            }
+        }
+
+        function createCurvedArrow(startPos, endPos, color, jumpNumber) {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('class', 'curved-arrow');
+            
+            const startX = startPos * SCALE;
+            const endX = endPos * SCALE;
+            const width = Math.abs(endX - startX);
+            const height = 80;
+            
+            svg.style.left = `${Math.min(startX, endX)}px`;
+            svg.style.width = `${width}px`;
+            svg.style.height = `${height}px`;
+            
+            const controlY = -40;
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            
+            let pathD;
+            if (endX > startX) {
+                pathD = `M 5 ${height} Q ${width/2} ${controlY}, ${width-5} ${height}`;
+            } else {
+                pathD = `M ${width-5} ${height} Q ${width/2} ${controlY}, 5 ${height}`;
+            }
+            
+            path.setAttribute('d', pathD);
+            path.setAttribute('class', 'arrow-path');
+            path.style.stroke = color;
+            
+            const arrowHead = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            if (endX > startX) {
+                arrowHead.setAttribute('points', `${width-5},${height} ${width-15},${height-8} ${width-15},${height+8}`);
+            } else {
+                arrowHead.setAttribute('points', `5,${height} 15,${height-8} 15,${height+8}`);
+            }
+            arrowHead.setAttribute('class', 'arrow-head');
+            arrowHead.style.color = color;
+            
+            svg.appendChild(path);
+            svg.appendChild(arrowHead);
+            
+            document.getElementById('numberLine').appendChild(svg);
+            arrows.push(svg);
+            return svg;
+        }
+
+        function createJumpCounter(position, jumpNumber, color) {
+            const counter = document.createElement('div');
+            counter.className = 'jump-counter';
+            counter.style.left = `${position * SCALE}px`;
+            counter.style.backgroundColor = color;
+            counter.style.borderColor = color;
+            
+            const circle = document.createElement('div');
+            circle.className = 'divisor-circle';
+            circle.style.borderColor = color;
+            circle.style.color = color;
+            circle.style.width = '40px';
+            circle.style.height = '40px';
+            circle.style.fontSize = '1.1em';
+            circle.textContent = jumpNumber;
+            
+            counter.appendChild(circle);
+            
+            document.getElementById('numberLine').appendChild(counter);
+            counters.push(counter);
+            return counter;
+        }
+
+        function createKelinci(type, position, facingRight) {
+            const container = document.createElement('div');
+            container.className = `kelinci ${type}`;
+            container.style.left = `${position * SCALE}px`;
+            
+            const arrow = document.createElement('div');
+            arrow.className = 'kelinci-arrow';
+            arrow.textContent = facingRight ? '»' : '«';
+            
+            const icon = document.createElement('div');
+            icon.className = 'kelinci-icon';
+            icon.textContent = type === 'kelinci-besar' ? '🐇' : '🐰';
+            
+            container.appendChild(arrow);
+            container.appendChild(icon);
+            
+            document.getElementById('numberLine').appendChild(container);
+            return container;
+        }
+
+        function scrollToPosition(position) {
+            const viewport = document.getElementById('viewport');
+            const viewportWidth = viewport.clientWidth;
+            const numberLineLeft = 50000;
+            
+            const targetPixel = numberLineLeft + (position * SCALE);
+            const scrollLeft = targetPixel - (viewportWidth / 2);
+            
+            viewport.scrollTo({
+                left: scrollLeft,
+                behavior: 'smooth'
+            });
+        }
+
+        async function calculate() {
+            const dividendInput = document.getElementById('dividend').value;
+            const divisorInput = document.getElementById('divisor').value;
+            
+            if (!dividendInput || !divisorInput) {
+                document.getElementById('result').textContent = '⚠️ Silakan masukkan angka yang dibagi dan pembagi!';
+                return;
+            }
+            
+            const dividend = parseInt(dividendInput);
+            const divisor = parseInt(divisorInput);
+            
+            if (isNaN(dividend) || isNaN(divisor) || divisor === 0) {
+                document.getElementById('result').textContent = 
+                    divisor === 0 ? '⚠️ Pembagi tidak boleh nol!' : '⚠️ Masukkan angka yang valid!';
+                return;
+            }
+
+            if (dividend === 0) {
+                document.getElementById('result').textContent = '⚠️ Angka yang dibagi tidak boleh nol!';
+                return;
+            }
+
+            if (Math.abs(dividend) < Math.abs(divisor)) {
+                document.getElementById('result').textContent = '⚠️ Angka yang dibagi harus lebih besar atau sama dengan pembagi!';
+                return;
+            }
+
+            const result = dividend / divisor;
+            const jumps = Math.abs(Math.floor(result));
+            
+            if (kelinciBesar) kelinciBesar.remove();
+            if (kelinciKecil) kelinciKecil.remove();
+            arrows.forEach(a => a.remove());
+            counters.forEach(c => c.remove());
+            arrows = [];
+            counters = [];
+            
+            initNumberLine(divisor, dividend);
+            
+            document.getElementById('result').textContent = '🐇 Perhatikan animasinya...';
+            
+            scrollToPosition(dividend / 2);
+            
+            await new Promise(resolve => setTimeout(resolve, 800));
+            
+            const kelincibesarFacingRight = dividend >= 0;
+            const kelinciKecilFacingRight = divisor >= 0;
+            
+            kelinciBesar = createKelinci('kelinci-besar', dividend, kelincibesarFacingRight);
+            kelinciBesar.classList.add('pulse');
+            
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            kelinciKecil = createKelinci('kelinci-kecil', 0, kelinciKecilFacingRight);
+            
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            kelinciBesar.classList.remove('pulse');
+            
+            let currentPos = 0;
+            
+            const jumpDirection = divisor > 0 ? 1 : -1;
+            const absDivisor = Math.abs(divisor);
+            
+            for (let i = 1; i <= jumps; i++) {
+                const nextPos = dividend > 0 ? 
+                    (i * absDivisor) * (dividend / Math.abs(dividend)) : 
+                    (i * absDivisor) * (dividend / Math.abs(dividend));
+                
+                const color = arrowColors[(i - 1) % arrowColors.length];
+                
+                createCurvedArrow(currentPos, nextPos, color, i);
+                
+                await new Promise(resolve => setTimeout(resolve, 200));
+                
+                kelinciKecil.classList.add('jumping');
+                
+                await new Promise(resolve => setTimeout(resolve, 300));
+                
+                currentPos = nextPos;
+                kelinciKecil.style.left = `${currentPos * SCALE}px`;
+                
+                createJumpCounter(currentPos, i, color);
+                
+                scrollToPosition(currentPos);
+                
+                await new Promise(resolve => setTimeout(resolve, 300));
+                
+                kelinciKecil.classList.remove('jumping');
+                
+                await new Promise(resolve => setTimeout(resolve, 400));
+            }
+            
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            const sameDirection = kelincibesarFacingRight === kelinciKecilFacingRight;
+            const resultSign = sameDirection ? '+' : '−';
+            const displayResult = sameDirection ? jumps : -jumps;
+            
+            const signExplanation = sameDirection ? 
+                `✅ Kedua kelinci menghadap arah yang <strong>SAMA</strong> → hasil <strong>POSITIF (${resultSign}${jumps})</strong>` :
+                `➖ Kedua kelinci menghadap arah yang <strong>BERBEDA</strong> → hasil <strong>NEGATIF (${resultSign}${jumps})</strong>`;
+            
+            document.getElementById('result').innerHTML = 
+                `<div>
+                    <div style="margin-bottom: 15px; font-size: 1.4em;">
+                        <strong>${dividend} ÷ ${divisor} = ${displayResult}</strong>
+                    </div>
+                    <div style="font-size: 1em; margin-bottom: 10px;">
+                        🐰 Kelinci Kecil melompat <strong>${jumps} kali</strong> dengan kelipatan <strong>${divisor}</strong><br>
+                        untuk mencapai Kelinci Besar!
+                    </div>
+                    <div style="font-size: 0.95em; color: #6B46C1; margin-top: 10px;">
+                        ${signExplanation}
+                    </div>
+                </div>`;
+        }
+
+        function openModal() {
+            const modal = new bootstrap.Modal(document.getElementById('infoModal'));
+            modal.show();
+        }
+
+        const numberLine = document.getElementById('numberLine');
+        const mainLine = numberLine.querySelector('.main-line');
+        
+        setTimeout(() => {
+            scrollToPosition(0);
+        }, 100);
+    </script>
+</body>
+</html>
